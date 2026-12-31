@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROTUBE – Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon32.png" alt="" width="24" height="24">
+    <h1>PROTUBE</h1>
+  </header>
+  <p class="hint">Hover over any option to see what it does. Changes apply right away.</p>
+
+  <section>
+    <h2 data-tip="What to remove from search results (and from the home page and sidebar, if turned on below).">Filters</h2>
+    <label class="check" data-tip="Hide Shorts and rows of Shorts."><input type="checkbox" id="hideShorts"> Hide Shorts</label>
+    <label class="check" data-tip="Hide “People also watched”, “For you”, “Previously watched”, “Searches related to”, news and post shelves, and sponsored ad tiles."><input type="checkbox" id="hideJunk"> Hide clutter sections &amp; ads</label>
+    <label class="check" data-tip="Hide AI-generated videos. Detection uses the keyword list at the bottom of this page, plus YouTube's own AI label."><input type="checkbox" id="hideAI"> Hide AI content</label>
+    <label class="check sub" data-tip="Opens each video's page in the background (once, then remembered for 14 days) to read its full description, tags and YouTube's “Altered or synthetic content” label. Catches more AI videos but uses more data."><input type="checkbox" id="checkVideoDesc"> Also check each video's full description, tags and YouTube's AI label</label>
+    <label class="check sub" data-tip="Opens each channel's page in the background (once, then remembered for 14 days) and hides all its videos if its description mentions AI."><input type="checkbox" id="checkChannelDesc"> Also check each channel's description</label>
+    <p class="hint sub">Hides videos from channels whose description mentions AI (for example “100% AI-generated music”). <a href="#" id="clearCache" data-tip="Forget all remembered video and channel look-ups, so they are checked again with your current keywords.">Forget remembered look-ups</a></p>
+  </section>
+
+  <section>
+    <h2 data-tip="Hide videos that are too short or too long. Leave a box empty for no limit. Live streams are never hidden by this.">Video length</h2>
+    <div class="dates">
+      <label class="field" data-tip="Videos shorter than this many minutes are hidden. Empty = no minimum.">At least (minutes) <input type="number" min="0" step="1" id="durMin" placeholder="no minimum"></label>
+      <label class="field" data-tip="Videos longer than this many minutes are hidden. Empty = no maximum.">At most (minutes) <input type="number" min="0" step="1" id="durMax" placeholder="no maximum"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-tip="Hide videos with fewer views than this. Live streams and premieres are never hidden by this.">Minimum views</h2>
+    <label class="field" data-tip="For example 1000 hides videos with fewer than 1,000 views. Empty = no limit.">Hide videos with fewer views than <input type="number" min="0" step="100" id="minViews" placeholder="no limit"></label>
+  </section>
+
+  <section>
+    <h2 data-tip="Where the filters above (Shorts, clutter, AI, length, blocked channels) are applied. Search results are always filtered.">Where to filter</h2>
+    <label class="check" data-tip="Also filter the YouTube home page."><input type="checkbox" id="filterHome"> Home page</label>
+    <label class="check" data-tip="Also filter the “Up next” list next to (or under) the video you are watching."><input type="checkbox" id="filterSidebar"> Video sidebar (“Up next”)</label>
+  </section>
+
+  <section>
+    <h2 data-tip="How search results are ordered and how the PROTUBE bar behaves.">Search results</h2>
+    <label class="field" data-tip="“Newest” uses YouTube's own upload-date sort. “Oldest” re-orders the results loaded so far, because YouTube has no oldest-first option.">Sort results
+      <select id="sort">
+        <option value="relevance">Relevance (YouTube default)</option>
+        <option value="newest">Newest → oldest</option>
+        <option value="oldest">Oldest → newest</option>
+      </select>
+    </label>
+    <label class="check" data-tip="Keep the PROTUBE bar visible at the top of the page while you scroll through results."><input type="checkbox" id="stickyBar"> Keep the PROTUBE bar visible while scrolling</label>
+  </section>
+
+  <section>
+    <h2 data-tip="Only show videos uploaded between two days. YouTube does this filtering, so it is exact.">Date range</h2>
+    <div class="dates">
+      <label class="field" data-tip="First day to include. Empty = from the beginning.">From <input type="date" id="dateFrom"></label>
+      <label class="field" data-tip="Last day to include. Empty = up to today.">To <input type="date" id="dateTo"></label>
+    </div>
+    <label class="check" data-tip="Automatically add this date range to every new search, until you clear it."><input type="checkbox" id="stickyDates"> Apply this range to every new search</label>
+    <p class="hint">You can also set dates for a single search in the bar above YouTube's results.</p>
+  </section>
+
+  <section>
+    <h2 data-tip="Skip sponsored parts while you watch. Segments come from SponsorBlock's community database and from chapters the creator named “Sponsor”.">Sponsor skipping</h2>
+    <label class="check" data-tip="Turn sponsor skipping on or off."><input type="checkbox" id="skipSponsors"> Skip sponsored parts of videos</label>
+    <div id="skipOptions" class="sub">
+      <p class="hint">Also skip (from SponsorBlock's community database):</p>
+      <label class="check" data-tip="Paid sponsor reads and paid product placements. Shown green on the progress bar."><input type="checkbox" class="skipCat" value="sponsor"> Sponsors (paid promotion)</label>
+      <label class="check" data-tip="The creator promoting their own merch, Patreon or other channels. Shown yellow."><input type="checkbox" class="skipCat" value="selfpromo"> Self-promotion &amp; merch</label>
+      <label class="check" data-tip="Short reminders to like, subscribe or follow. Shown purple."><input type="checkbox" class="skipCat" value="interaction"> "Like &amp; subscribe" reminders</label>
+      <label class="check" data-tip="Intro animations and openings without content. Shown cyan."><input type="checkbox" class="skipCat" value="intro"> Intros</label>
+      <label class="check" data-tip="End cards, credits and outros. Shown blue."><input type="checkbox" class="skipCat" value="outro"> Outros / end cards</label>
+      <label class="check" data-tip="Skip whole chapters the creator titled “Sponsor”, “Sponsorlu”, “Reklam”, “Ad break” and similar. Works even when SponsorBlock has no data."><input type="checkbox" id="skipChapters"> Chapters the creator named "Sponsor", "Reklam" …</label>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-tip="Channels whose videos are always hidden (search, home page and sidebar).">Blocked channels <span id="chCount" class="count"></span></h2>
+    <div class="row">
+      <input type="text" id="chInput" placeholder="Name, @handle or channel URL" data-tip="Channel name as shown on YouTube, an @handle or a link to the channel. Separate several with commas or new lines.">
+      <button id="chAdd" data-tip="Add to the blocked list.">Add</button>
+    </div>
+    <p class="hint">The “⊘ Block” button that appears when you hover a video also adds the channel here.</p>
+    <ul id="chList"></ul>
+  </section>
+
+  <section>
+    <details>
+      <summary data-tip="Words and phrases that mark a video as AI-generated.">AI keywords</summary>
+      <p class="hint">A result is hidden if its title, channel, description or tags contain one of these (whole words, any case). One per line.</p>
+      <textarea id="aiKeywords" rows="10" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="aiSave" data-tip="Save the list above. Search results update immediately.">Save keywords</button>
+        <button id="aiReset" class="ghost" data-tip="Replace your list with the original built-in list.">Reset to defaults</button>
+        <span id="aiMsg" class="hint"></span>
+      </div>
+    </details>
+  </section>
+
+  <script src="../src/shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
